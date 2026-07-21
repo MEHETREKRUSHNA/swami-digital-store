@@ -19,42 +19,68 @@
 
 <div class="admin-box">
 
-<h1>
-📚 Add New eBook
-</h1>
-
-<button id="logoutBtn">Logout</button>
-
-<input id="title" placeholder="Book Title">
+<h1>📚 Add New eBook</h1>
 
 
-<input id="price" placeholder="Price">
-
-
-<input id="cover" placeholder="Cover Image Path">
-
-
-<textarea id="description" placeholder="Description"></textarea>
-
-
-<input id="link" placeholder="Buy Page Link">
-
-
-<button id="addBook">
-Add eBook
+<button id="logoutBtn">
+Logout
 </button>
+
+
+<input 
+id="title" 
+placeholder="Book Title"
+required>
+
+
+<input 
+id="price" 
+type="number"
+placeholder="Price ₹"
+required>
+
+
+<input 
+id="cover" 
+placeholder="Cover Image Path (images/ebook-cover.jpg)"
+required>
+
+
+<textarea 
+id="description" 
+placeholder="Book Description"
+required></textarea>
+
+
+<input 
+id="link" 
+placeholder="Buy Page Link"
+required>
+
+
+<button 
+id="addBook"
+type="button">
+
+Add eBook
+
+</button>
+
+
+<p id="message"></p>
+
+
 <hr>
 
+
 <h2>📚 All eBooks</h2>
+
 
 <div id="ebookList">
 
 Loading eBooks...
 
 </div>
-
-
-<p id="message"></p>
 
 
 </div>

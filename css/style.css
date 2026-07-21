@@ -1379,3 +1379,35 @@ font-size:28px;
     border-radius:15px;
 
 }
+.ebook-card{
+
+background:white;
+padding:20px;
+border-radius:15px;
+box-shadow:0 5px 15px #ddd;
+width:280px;
+margin:15px;
+text-align:center;
+
+}
+
+
+.ebook-card img{
+
+width:200px;
+height:250px;
+object-fit:cover;
+
+}
+
+
+.buy-btn{
+
+display:inline-block;
+background:#ff6b00;
+color:white;
+padding:12px 25px;
+border-radius:8px;
+text-decoration:none;
+
+}

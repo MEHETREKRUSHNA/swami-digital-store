@@ -1,94 +1,79 @@
 import { auth, db } from "./firebase.js";
 
-import { 
+import {
 onAuthStateChanged,
-signOut 
+signOut
 } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
 
 import {
-
 collection,
 addDoc,
 getDocs,
 deleteDoc,
 doc
-
 } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
 
 
+// 🔐 Login Check
 
+onAuthStateChanged(auth,(user)=>{
 
-// 🔐 Check Login
+if(!user){
 
-onAuthStateChanged(auth, (user)=>{
+window.location.href="admin-login.html";
 
-    if(!user){
-
-        window.location.href="admin-login.html";
-
-    }
+}
 
 });
-
 
 
 
 // 🚪 Logout
 
-document
-.getElementById("logoutBtn")
-.addEventListener("click", async()=>{
+document.getElementById("logoutBtn").onclick = async()=>{
 
-    await signOut(auth);
+await signOut(auth);
 
-    window.location.href="admin-login.html";
+window.location.href="admin-login.html";
 
-});
-
+};
 
 
 
 // ➕ Add eBook
 
-document
-.getElementById("addBook")
-.onclick = async ()=>{
+document.getElementById("addBook").onclick = async()=>{
 
 
-let title =
-document.getElementById("title").value;
+try{
 
 
-let price =
-document.getElementById("price").value;
+let title = document.getElementById("title").value;
+let price = document.getElementById("price").value;
+let cover = document.getElementById("cover").value;
+let description = document.getElementById("description").value;
+let link = document.getElementById("link").value;
 
 
-let cover =
-document.getElementById("cover").value;
 
+if(!title || !price || !cover){
 
-let description =
-document.getElementById("description").value;
+document.getElementById("message").innerHTML =
+"⚠️ Please fill all details";
 
+return;
 
-let link =
-document.getElementById("link").value;
+}
 
 
 
 await addDoc(collection(db,"ebook"),{
 
-
 title:title,
-
 price:price,
-
 cover:cover,
-
 description:description,
-
 link:link
-
 
 });
 
@@ -98,27 +83,65 @@ document.getElementById("message").innerHTML =
 "✅ eBook Added Successfully";
 
 
+// clear form
+
+document.getElementById("title").value="";
+document.getElementById("price").value="";
+document.getElementById("cover").value="";
+document.getElementById("description").value="";
+document.getElementById("link").value="";
+
+
+// reload list
+
+loadBooks();
+
+
+}
+
+catch(error){
+
+console.log(error);
+
+document.getElementById("message").innerHTML =
+"❌ Error: "+error.message;
+
+}
+
+
 };
 
 
 
 
 // 📚 Show All eBooks
+
 async function loadBooks(){
 
-const ebookList = document.getElementById("ebookList");
+
+const ebookList=document.getElementById("ebookList");
+
 
 ebookList.innerHTML="Loading...";
+
+
+try{
+
 
 const querySnapshot = await getDocs(
 collection(db,"ebook")
 );
 
+
 ebookList.innerHTML="";
+
 
 querySnapshot.forEach((book)=>{
 
-let data = book.data();
+
+let data=book.data();
+
+
 
 ebookList.innerHTML += `
 
@@ -130,37 +153,65 @@ ebookList.innerHTML += `
 
 <p>Price: ₹${data.price}</p>
 
+<p>${data.description}</p>
+
 <button onclick="deleteBook('${book.id}')">
 🗑 Delete
 </button>
+
 
 </div>
 
 `;
 
+
 });
 
+
 }
+
+catch(error){
+
+console.log(error);
+
+ebookList.innerHTML =
+"❌ Failed to load eBooks";
+
+}
+
+
+}
+
+
 
 loadBooks();
 
 
-// 🗑 Delete eBook
+
+
+// 🗑 Delete
 
 window.deleteBook = async(id)=>{
 
-let confirmDelete = confirm("Delete this eBook?");
 
-if(confirmDelete){
+let ok = confirm("Delete this eBook?");
+
+
+if(ok){
+
 
 await deleteDoc(
 doc(db,"ebook",id)
 );
 
-alert("eBook Deleted");
+
+alert("Deleted Successfully");
+
 
 loadBooks();
 
-}
 
 }
+
+
+};
