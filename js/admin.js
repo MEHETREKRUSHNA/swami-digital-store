@@ -100,31 +100,7 @@ document.getElementById("message").innerHTML =
 
 };
 
-// 🔐 Login Check
-onAuthStateChanged(auth, (user)=>{
-    if(!user){
-        window.location.href="admin-login.html";
-    }
-});
 
-
-// 🚪 Logout
-document
-.getElementById("logoutBtn")
-.addEventListener("click", async()=>{
-    await signOut(auth);
-    window.location.href="admin-login.html";
-});
-
-
-// ➕ Add eBook
-document
-.getElementById("addBook")
-.onclick = async ()=>{
-
-// तुमचा add book code इथे आहे
-
-};
 
 
 // 📚 Show All eBooks
